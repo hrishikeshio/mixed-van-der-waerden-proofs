@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the versioned paper below. The contributors and the finite-case certificates underlying each conjecture are identified in CREDITS.md."
+title: "Two mixed van der Waerden numbers: proofs of Conjectures 4.1 and 4.2 of Maran, Reddy, Sharma and Tripathi"
+authors:
+  - name: "hrishikeshio"
+    website: "https://github.com/hrishikeshio"
+version: "1.0.0"
+date-released: 2026-11-29
+repository-code: "https://github.com/hrishikeshio/mixed-van-der-waerden-proofs"
+url: "https://github.com/hrishikeshio/mixed-van-der-waerden-proofs/releases/tag/v1.0.0"
+preferred-citation:
+  type: report
+  authors:
+    - name: "hrishikeshio"
+      website: "https://github.com/hrishikeshio"
+  title: "Two mixed van der Waerden numbers: proofs of Conjectures 4.1 and 4.2 of Maran, Reddy, Sharma and Tripathi"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/hrishikeshio/mixed-van-der-waerden-proofs/releases/tag/v1.0.0"

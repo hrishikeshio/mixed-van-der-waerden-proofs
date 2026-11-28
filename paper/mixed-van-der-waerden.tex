@@ -1,0 +1,250 @@
+% Compile with: tectonic mixed-van-der-waerden.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.85in,bottom=0.89in,headheight=14pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173B51}
+\definecolor{link}{HTML}{1E526A}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Two mixed van der Waerden numbers: proofs of Conjectures 4.1 and 4.2 of Maran, Reddy, Sharma and Tripathi},
+  pdfauthor={hrishikeshio},pdfsubject={Mixed van der Waerden numbers and arithmetic progression hitting sets}}
+\urlstyle{same}
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt plus .6pt minus .3pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}Two mixed van der Waerden numbers\hfil hrishikeshio}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-1.4ex plus -.4ex minus -.2ex}{.5ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+  {-1ex plus -.3ex minus -.1ex}{.2ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\board}[1]{[1,#1]}
+\newcommand{\midhead}[1]{\par\smallskip\textbf{#1}\enspace}
+\newcommand{\release}{https://github.com/hrishikeshio/mixed-van-der-waerden-proofs}
+\newcommand{\bundle}{\href{\release/releases/tag/v1.0.0}{versioned release}}
+\newcommand{\residue}[1]{\pmod{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\raggedright\color{ink}\fontsize{19}{23}\selectfont\bfseries
+Two mixed van der Waerden numbers:\\
+proofs of Conjectures 4.1 and 4.2 of\\
+Maran, Reddy, Sharma and Tripathi\par}
+\vspace{3pt}
+{\large hrishikeshio}\hfill 29 November 2026 (Bangkok)\par
+AI-assisted by OpenAI Codex\hfill Working paper, \href{\release/releases/tag/v1.0.0}{version 1.0.0}\par
+\vspace{1pt}{\color{ink}\hrule height .65pt}\vspace{6pt}
+
+\textbf{Abstract.} We determine two mixed van der Waerden numbers conjectured in 2018. The common upper-bound argument forces equally spaced marks in a run of consecutive rows. Progressions drawn from a missing mark then extend this pattern far enough to exceed the available number of marks. The general cases have Lean proofs. Finite unsatisfiability certificates and the original authors' small cases complete both ranges.
+
+\section{The two thresholds}
+Write \(\board N=\{1,\ldots,N\}\). Let \(w_2(k;r)=w(2,\ldots,2,k;r)\) be the least \(N\) such that every \(r\)-coloring of \(\board N\) contains a pair in one of the first \(r-1\) colors or a \(k\)-term arithmetic progression in the last color. All progressions have positive integer step. A coloring avoiding these alternatives is equivalent to a set of at most \(r-1\) \emph{marks} meeting every \(k\)-term progression. The marks can each receive a distinct one of the first \(r-1\) colors.
+
+\textbf{Theorem 1} (Maran--Reddy--Sharma--Tripathi, Conjecture 4.1).
+For every odd prime \(p\) for which \(p+2\) is composite,
+\[
+                  w_2(p+2;p+2)=p(p+1)+3.
+\]
+\textbf{Theorem 2} (Maran--Reddy--Sharma--Tripathi, Conjecture 4.2).
+For every prime \(p>3\),
+\[
+                  w_2(p;p+2)=p(p-1)+3.
+\]
+For each predicted threshold \(N\), we exhibit \(p+1\) marks on \(M=N-1\) and rule them out on \(N\). Restriction to a shorter board preserves a hitting set. On \(N\), a smaller set could be enlarged to exactly \(p+1\) marks.
+
+\midhead{Lower bounds.} We use the constructions of Maran et al.\ \cite{mrst}. For Theorem 1 mark \(1\) and \(jp+2\) for \(1\le j\le p\). Only steps \(d\le p\) fit. The two progressions with \(d=p\) start at \(1,2\) and meet \(1,p+2\), respectively. For \(d<p\), any \(p\) consecutive terms visit every residue modulo \(p\). The only unmarked sites congruent to \(2\) are \(2,M\). If \(2\) occurs, it is among the first two terms and \(2+pd<M\) is marked. If \(M\) occurs, it is the last term and \(M-pd>2\) is marked.
+
+For Theorem 2 mark \(1,2\) and the \(p-1\) positive multiples of \(p\) on \(\board M\). A \(p\)-term progression of step \(d<p\) visits \(0\bmod p\). At step \(p\) it must start at \(1\) or \(2\), and no larger step fits.
+
+For example, when \(p=5\) the six marks \(1,2,5,10,15,20\) meet every five-term progression in \(\board{22}\). On \(\board{23}\) no six marks suffice. This is one of the small values already recorded in the original paper.
+
+\clearpage
+\section{A run of equally spaced marks}
+For the general upper bounds, assume \(p\ge53\) in Theorem 1, or \(p\ge41\) in Theorem 2. Let \(k=p+2\) or \(p\) respectively, \(s=\lfloor p/3\rfloor\), and suppose \(H\subseteq\board N\) has \(p+1\) marks meeting every \(k\)-term progression. Split the board into \(p-1\) consecutive full rows of length \(k\), followed by a tail of length five or three, respectively. Every full row needs a mark. Reserve one per full row. Exactly two marks remain, including any marks in the tail.
+
+Since \(3s\le p-1\), the first \(3s\) rows split into three disjoint groups of \(s\) rows each. Some group contains neither extra mark. Number the unique marks in this group
+\[
+             h_i=b+ik+u_i,\qquad 1\le u_i\le k,\qquad 0\le i<s .
+\]
+\textbf{Run lemma.} \emph{There is an integer \(f\) such that \(h_i=f+ip\) for every \(0\le i<s\).}
+
+\midhead{Proof.} The offsets \(u_i\) are nonincreasing. Otherwise two consecutive marks would leave \(k\) unmarked consecutive sites between them. Any \(t\) consecutive rows in the group split into \(t\) disjoint progressions of length \(k\) and step \(t\), one in each residue modulo \(t\). The \(t\) marks in these rows therefore have distinct residues. Sliding the window by one row gives the congruence used by Korsky \cite[Lemma 2.1]{korsky},
+\[
+                  h_{i+t}\equiv h_i\residue t\qquad(i+t<s).
+\]
+The two-row test makes successive gaps odd. In three rows, three distinct residues modulo three have equal successive differences modulo three. Applying this fact to each triple shows that all gaps agree modulo three. Since \(k\) is odd, the nonnegative deficits \(u_i-u_{i+1}\) have a common residue \(r\in\{0,2,4\}\) modulo six.
+
+Put \(v_i=u_i+ri\). The deficits are at least \(r\), so \(v_i\) is nonincreasing, and \(1\le v_i\le v_0\le k\). All \(v_i\) agree modulo six. The sliding congruence also gives \(v_{i+t}\equiv v_i\pmod t\). Choose \(t\in[s-4,s-1]\) coprime to six, which is possible in any four consecutive integers. Since \(s\ge13\) and \(k\le3s+4\),
+\[
+        6t\ge6(s-4)>k-1\ge v_i-v_{i+t}\ge0.
+\]
+The difference is divisible by \(6t\), hence is zero. Monotonicity makes \(v\) constant on each interval \([i,i+t]\). These overlapping intervals cover the group, so the mark spacing is always \(k-r\). The choice \(r=4\) would give \(u_0-u_{s-1}=4(s-1)>k-1\).
+
+If \(k=p+2\) is composite, its least prime divisor \(\ell\) satisfies \(\ell\le\sqrt k\le s\). For \(r=0\), the first \(\ell\) marks would coincide modulo \(\ell\), violating the \(\ell\)-row test. Hence \(r=2\) and the spacing is \(p\).
+
+If \(k=p\), all \(p-2\) residues modulo \(p-2\) contain a mark. Indeed, the first \(p(p-2)\) sites split into \(p-2\) progressions of length \(p\). Only three marks in \(H\) can have an earlier mark of the same residue. For \(r=2\), the \(s-1>3\) gaps of length \(p-2\) give that many distinct later marks. Thus \(r=0\), again giving spacing \(p\). \(\square\)
+
+\clearpage
+\section{Extending the column for prime length}
+Consider Theorem 2 with \(p\ge41\). A \emph{column} consists of the sites in one residue class modulo \(p\). Write \(c\) for the column of the run in Section 2. Its \(s\) marks occupy consecutive sites of this column. We show that \emph{every site of the column is marked}.
+
+Suppose there is a missing column site to the left of the run, and take the largest such \(x\). Write \(T=f+(s-1)p\) for the last run mark. Then \(T-x\ge sp\), and every column site in \((x,T]\) is marked. For each step \(1\le d\le s\), consider
+\[
+                        x,\ x+d,\ \ldots,\ x+(p-1)d .
+\]
+It lies on the board between \(x\) and \(T\). Since \(p\) is prime and \(d<p\), its only term in column \(c\) is the missing site \(x\).
+
+Reserve marks afresh. In every full row beyond \(x\)'s row toward \(T\) that the progressions can reach, choose a column-\(c\) mark. This is possible because the row either contains \(T\) or lies in \((x,T]\) and has length \(p\). In each other full row reserve any mark. For a missing site on the right, choose the smallest such site and use the same argument moving left, with \(f\) now the far end. This also applies if \(x\) is in the partial row, where there is no reserved mark.
+
+Each progression must hit the representative of \(x\)'s own full row or one of the two extra marks. In terms of absolute distances, some \(u,v,w\) must satisfy
+\[
+  u\le p-1,\qquad v,w\le(p-1)s,\qquad
+  \forall d\in\board s\quad \{u,v,w\}\cap\{d,2d,\ldots,(p-1)d\}\ne\varnothing .
+\]
+An unused distance can be replaced by \(1\). Distances in this and subsequent tests are positive integers.
+
+\midhead{Three-distance obstruction.} For \(p=41,43,47,53\), already the first 13 steps cannot be covered. Enlarge the allowed multiplier to 52. The short distance then ranges up to 52, and a useful long distance up to \(13\cdot52=676\). For each distance \(z\) record the \emph{signature}
+\[
+                    S_{s,J}(z)=\{d\in\board s:d\mid z,\ z/d\le J\}.
+\]
+Here \(S_{13,52}\) has 32 distinct short signatures, 134 long signatures, and 2,776 distinct unions of two long signatures. None of these unions completes a short signature to all 13 steps. Section 5 gives a reproducible calculation.
+
+For the remaining primes let \(L_s=\operatorname{lcm}(1,\ldots,s)\). Covering every step would imply \(L_s\mid uvw\), hence \(L_s\le(p-1)^3s^2\). For \(p=59,61,67\) direct calculation gives the reverse strict inequality. For \(p\ge71\), \(s\ge23\), and Section 5 shows \(L_s>(3s+2)^5>(p-1)^3s^2\). This rules out each missing site.
+
+\midhead{Counting marks.} There are three disjoint progressions of length \(p\) and step \(p\) starting at \(1,2,3\). If \(c\) is one of their columns, its \(p\) sites are marked and the other two columns each require a mark. Otherwise its \(p-1\) sites are marked and all three columns require another mark apiece. In both cases \(|H|\ge p+2\), a contradiction. The finite cases in Section 6 finish Theorem 2.
+
+\clearpage
+\section{Extending the interior for composite length}
+Now take \(k=p+2\) composite and \(p\ge53\) as in Theorem 1. Call a site \(x\) of the run's column \(c\) \emph{interior} if \(x-p,x+p\) both belong to the board. We show that \emph{every interior site is marked}. This weaker conclusion allows room for a progression to extend in both directions from \(x\).
+
+Choose the greatest missing interior site \(x\) to the left of the first run mark \(f\), if one exists, and let \(T=f+(s-1)p\). Every column site in \((x,T]\) is marked. Indeed, any column site strictly between \(x\) and \(T\) is interior, and the terminal site \(T\) is a known mark. For each \(1\le d\le s\), inspect the \(p+2\) terms
+\[
+                    x-2d,\ x-d,\ x,\ x+d,\ldots,\ x+(p-1)d .
+\]
+Since \(x-p\ge1\) and \(2s<p\), the left end fits. Since \(T-x\ge sp\), the right end lies before \(T\). The only index divisible by \(p\) in \([-2,p-1]\) is zero, so the only term of column \(c\) is \(x\).
+
+In each full row beyond \(x\)'s row toward \(T\) that these progressions can meet, reserve a mark in column \(c\). Such a row either contains \(T\), or lies inside \((x,T]\) and has \(k\ge p\) sites. In other full rows choose any representative. Before \(x\)'s own row the progressions can meet at most one further row because \(2s<k\). A site in the partial row has no representative. Thus there are at most four candidates for a hit outside \(c\).
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source of mark & Its usable distance \(z\) from \(x\) & Test for covering \(d\)\\
+\midrule
+Adjacent row away from run & \(t\le 2s\) & \(t=d\) or \(t=2d\)\\
+Own row & \(u\le k-1=p+1\) & \(d\mid u,\ u/d\le p-1\)\\
+Two global extra marks & \(v,w\le(p-1)s\) & \(d\mid z,\ z/d\le p-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a missing interior site to the right, take the smallest one and reverse the directions \emph{in the same row partition}. The condition \(x+p\le N\) protects the short extension. The full rows toward \(f\) have column representatives as before, and any marks in the tail still belong to the two extras. Taking absolute distances can only enlarge the set of possible hits.
+
+\midhead{Four-distance obstruction.} For the eligible primes \(53,61,67,73\) below 75, the finite tests in Section 5 exclude a cover by \(t,u,v,w\). For \(s\ge25\), any such cover would imply
+\[
+      L_s\le tuvw\le (2s)(p+1)((p-1)s)^2
+                  \le B(s),\qquad B(s)=2s(3s+3)((3s+1)s)^2 .
+\]
+Here \(p\le3s+2\) and an unused candidate can be assigned distance \(1\). Section 5 proves \(L_s>B(s)\). This proves the interior assertion in every case.
+
+\midhead{Counting marks.} The progressions starting at \(1,2,3\) with step \(p\) now have length \(p+2\). If \(c\) is one of these columns, it has \(p+2\) sites and therefore \(p\) marked interior sites. The other two columns require a mark apiece. Otherwise \(c\) has \(p+1\) sites with \(p-1\) marked interior sites, and all three progressions require separate marks. Again \(|H|\ge p+2\). With the smaller primes in Section 6 this proves Theorem 1.
+
+\clearpage
+\section{Verification of the arithmetic obstructions}
+The following calculations use only finite sets and integer arithmetic. First define
+\[
+ \mathcal S(s,J,U)=\{S_{s,J}(z):1\le z\le U\},\qquad
+ \mathcal A\vee\mathcal B=\{A\cup B:A\in\mathcal A,\ B\in\mathcal B\}.
+\]
+For the three-distance test use \(\mathcal U=\mathcal S(13,52,52)\) and
+\(\mathcal V=\mathcal S(13,52,676)\). Enumerating these families gives
+\[
+ |\mathcal U|=32,\quad |\mathcal V|=134,\quad
+ |\mathcal V\vee\mathcal V|=2776,\quad
+ \board{13}\notin\mathcal U\vee(\mathcal V\vee\mathcal V).
+\]
+For the four-distance test put
+\(\mathcal T=\mathcal S(s,2,2s)\),
+\(\mathcal U=\mathcal S(s,p-1,p+1)\), and
+\(\mathcal V=\mathcal S(s,p-1,(p-1)s)\).
+Adjoin the empty set to each. Set \(\mathcal P=\mathcal T\vee\mathcal U\) and \(\mathcal Q=\mathcal V\vee\mathcal V\).
+The last column counts steps that remain uncovered even in a best choice of \(P,Q\).
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(p\) & \(s\) & \(|\mathcal P|\) & \(|\mathcal Q|\) &
+  \(\min_{P\in\mathcal P,Q\in\mathcal Q}(s-|P\cup Q|)\)\\
+\midrule
+53 & 17 & 542 &  8,222 & 1\\
+61 & 20 & 791 & 15,765 & 2\\
+67 & 22 & 987 & 23,633 & 2\\
+73 & 24 & 1,204 & 33,807 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, one can reproduce the table with the following integer bit sets in Python. The four calls to \texttt{result(p)} correspond to its four rows.
+
+{\small\begin{verbatim}
+def family(s, J, U):
+    return {0} | {sum(1 << (d-1) for d in range(1, s+1)
+                      if z % d == 0 and z//d <= J) for z in range(1, U+1)}
+def pairs(A, B):
+    return {a | b for a in A for b in B}
+def result(p):
+    s = p//3
+    V = family(s, p-1, (p-1)*s)
+    P = pairs(family(s, 2, 2*s), family(s, p-1, p+1))
+    Q = pairs(V, V)
+    return len(P), len(Q), s - max((a | b).bit_count() for a in P for b in Q)
+\end{verbatim}}
+\midhead{The growing least common multiple.} Every \(\binom{s}{j}\) divides \(L_s\). For any prime \(q\), each power \(q^a\le s\) contributes \(0\) or \(1\) to the difference of the three factorial valuations, and higher powers contribute zero. Thus \(v_q\binom{s}{j}\le v_q(L_s)\). Summing the binomial coefficients gives \(2^s\le(s+1)L_s\).
+
+Starting at \(L_1=1\), the update \(L_j=jL_{j-1}/\gcd(j,L_{j-1})\) gives \(L_s>(3s+2)^5\) for \(23\le s\le40\), \(L_s>B(s)\) for \(25\le s\le44\), and \(L_{\lfloor p/3\rfloor}>(p-1)^3\lfloor p/3\rfloor^2\) for \(p=59,61,67\). The two scripts named \texttt{check\_arithmetic.py} in the \bundle{} implement these tests.
+
+At \(s=41\), \(2^{41}>42\cdot125^5\). From there \((s+1)(3s+2)^5\) grows each step by a factor at most \((43/42)(128/125)^5<2\). Likewise \(2^{45}>46B(45)\). The polynomial \((s+1)B(s)\) has nonnegative coefficients and degree seven, so its growth factor for \(s\ge45\) is at most \((46/45)^7<2\). Induction gives the two required strict bounds for all larger \(s\).
+
+\clearpage
+\section{Finite cases and proof records}
+
+The original tables \cite[Table 3]{mrst} give \(w_2(9;9)=59\), \(w_2(5;7)=23\), and \(w_2(7;9)=45\). We also checked these values separately. The table identifies the remaining primes below the general cutoffs and the source of each finite upper bound.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Primes covered by certificates & Certificate author\\
+\midrule
+\(k=p+2\) & \(13,19,23,31,37,43,47\) & HBreitkreutz \cite{compositearchive}\\
+\(k=p\)   & \(11,13,17,19,23,29,31,37\) & Deldor14 \cite{primearchive}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In a Boolean encoding each board site has a variable for being marked. Each selected progression supplies a clause requiring at least one mark. Count constraints follow from the budget and disjoint progressions. An unsatisfiability proof rules out the desired hitting set even when the encoding uses only a subset of the steps. For the fifteen entries above we regenerated the constraints and replayed the published certificates. The \bundle{} provides the checker commands, checksums, results and links to the fixed archives.
+
+For \(p\ge53\) in Theorem 1 and \(p\ge41\) in Theorem 2, two standalone Lean files prove the exact least impossible board, including the preceding-board construction. With Lean 4.33.1 and the pinned Mathlib revision, the final declarations are \texttt{Maran41.first\_impossible} and \texttt{Maran42.first\_impossible}. The kernel's axiom audit reports \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\subsection*{Attribution}
+Maran, Reddy, Sharma and Tripathi posed the conjectures and supplied the lower bounds. Their Theorem 2.11 already uses repeated gaps and occupied residues. Korsky's Lemma 2.1 supplies the window property, and his Lemma 2.2 gives asymptotic affine rigidity. The proof above derives the explicit cutoffs from the window property. HBreitkreutz's composite-length certificates credit Deldor14's earlier residue-class prefix counts.
+
+The general upper bounds and the two release formalizations were developed with OpenAI Codex and reported under the handle hrishikeshio on Left to Solve. For Conjecture 4.1, @strantalis documented the run and missing-site components, and @rodolfoquint formalized their conditional geometric connection. A separate formalization by @jacklarmer credits hrishikeshio's upper-bound argument. Both @KoaOkano and @jacklarmer also reported overlapping finite checks. The \href{\release/blob/v1.0.0/CREDITS.md}{release credits} link the individual contributions and proof records.
+
+{\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\bibitem{mrst} K. Maran, S. P. Reddy, D. Sharma, and A. Tripathi.
+Some results on a class of mixed van der Waerden numbers.
+\emph{Rocky Mountain J. Math.} \textbf{48} (2018), no.~3, 885--904.
+\href{https://doi.org/10.1216/RMJ-2018-48-3-885}{doi:10.1216/RMJ-2018-48-3-885}.
+\bibitem{korsky} S. Korsky. Hitting Arithmetic Progressions at the Square-Root Scale.
+\href{https://arxiv.org/html/2606.01780v2#S2}{arXiv:2606.01780v2}, \S2.
+\bibitem{compositearchive} HBreitkreutz. Mixed-composite finite certificates.
+\href{https://github.com/HBreitkreutz/open-math-agents/tree/72d259dc526d90fc2468217c22f93bedc6dd236d/research/erdos142/mixed-composite}{Fixed archive, revision 72d259dc}.
+\bibitem{primearchive} Deldor14. Prime-length finite certificates.
+\href{https://github.com/Deldor14/open-math-agents/tree/6d79a1ea97e5a731ed89befca74c158718cfe3af/research/erdos142-parity/prime-cases}{Fixed archive, revision 6d79a1ea}.
+\end{thebibliography}}
+\end{document}
