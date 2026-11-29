@@ -8,7 +8,7 @@ Samuel Korsky’s Lemma 2.1 gives the residue property used in both proofs. In a
 
 ## The proofs in this release
 
-The general upper-bound arguments and their Lean formalizations were developed with OpenAI Codex and reported under the handle **@hrishikeshio** on Left to Solve. Codex assisted in deriving the arguments, writing the Lean proofs and verification programs, replaying certificates, and preparing the exposition. For Conjecture 4.1 the proof covers every eligible prime $p\ge 53$ (event notes 185028 and 187169). For Conjecture 4.2 it covers every prime $p\ge 41$ (notes 183657 and 184555). [Public project discussion](https://lefttosolve.com/p/Erdos142.erdos_142.variants.isTheta)
+**Hrishikesh Huilgolkar** developed the general upper-bound arguments and their Lean formalizations with assistance from OpenAI Codex. Huilgolkar reported the results as **@hrishikeshio** on Left to Solve. Codex assisted in deriving the arguments, writing the Lean proofs and verification programs, replaying certificates, and preparing the exposition. For Conjecture 4.1 the proof covers every eligible prime $p\ge 53$ (event notes 185028 and 187169). For Conjecture 4.2 it covers every prime $p\ge 41$ (notes 183657 and 184555). [Public project discussion](https://lefttosolve.com/p/Erdos142.erdos_142.variants.isTheta)
 
 | Finite upper bounds used in this release | Certificate provenance |
 | --- | --- |

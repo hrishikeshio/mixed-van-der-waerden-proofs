@@ -6,7 +6,7 @@
 \definecolor{link}{HTML}{1E526A}
 \hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
   pdftitle={Two mixed van der Waerden numbers: proofs of Conjectures 4.1 and 4.2 of Maran, Reddy, Sharma and Tripathi},
-  pdfauthor={hrishikeshio},pdfsubject={Mixed van der Waerden numbers and arithmetic progression hitting sets}}
+  pdfauthor={Hrishikesh Huilgolkar},pdfsubject={Mixed van der Waerden numbers and arithmetic progression hitting sets}}
 \urlstyle{same}
 \linespread{1.04}
 \setlength{\parindent}{0pt}
@@ -16,7 +16,7 @@
 \setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
 \raggedbottom
 \makeatletter
-\def\ps@paper{\def\@oddhead{\small\color{ink}Two mixed van der Waerden numbers\hfil hrishikeshio}
+\def\ps@paper{\def\@oddhead{\small\color{ink}Two mixed van der Waerden numbers\hfil Hrishikesh Huilgolkar}
   \let\@evenhead\@oddhead
   \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{\z@}
@@ -28,7 +28,7 @@
 \newcommand{\board}[1]{[1,#1]}
 \newcommand{\midhead}[1]{\par\smallskip\textbf{#1}\enspace}
 \newcommand{\release}{https://github.com/hrishikeshio/mixed-van-der-waerden-proofs}
-\newcommand{\bundle}{\href{\release/releases/tag/v1.0.0}{versioned release}}
+\newcommand{\bundle}{\href{\release/releases/tag/v1.0.1}{versioned release}}
 \newcommand{\residue}[1]{\pmod{#1}}
 \begin{document}
 \thispagestyle{plain}
@@ -37,8 +37,8 @@ Two mixed van der Waerden numbers:\\
 proofs of Conjectures 4.1 and 4.2 of\\
 Maran, Reddy, Sharma and Tripathi\par}
 \vspace{3pt}
-{\large hrishikeshio}\hfill 29 November 2026 (Bangkok)\par
-AI-assisted by OpenAI Codex\hfill Working paper, \href{\release/releases/tag/v1.0.0}{version 1.0.0}\par
+{\large Hrishikesh Huilgolkar}\hfill 30 November 2026 (Bangkok)\par
+First released 29 November 2026\hfill Working paper, \href{\release/releases/tag/v1.0.1}{version 1.0.1}\par
 \vspace{1pt}{\color{ink}\hrule height .65pt}\vspace{6pt}
 
 \textbf{Abstract.} We determine two mixed van der Waerden numbers conjectured in 2018. The common upper-bound argument forces equally spaced marks in a run of consecutive rows. Progressions drawn from a missing mark then extend this pattern far enough to exceed the available number of marks. The general cases have Lean proofs. Finite unsatisfiability certificates and the original authors' small cases complete both ranges.
@@ -231,7 +231,7 @@ For \(p\ge53\) in Theorem 1 and \(p\ge41\) in Theorem 2, two standalone Lean fil
 \subsection*{Attribution}
 Maran, Reddy, Sharma and Tripathi posed the conjectures and supplied the lower bounds. Their Theorem 2.11 already uses repeated gaps and occupied residues. Korsky's Lemma 2.1 supplies the window property, and his Lemma 2.2 gives asymptotic affine rigidity. The proof above derives the explicit cutoffs from the window property. HBreitkreutz's composite-length certificates credit Deldor14's earlier residue-class prefix counts.
 
-The general upper bounds and the two release formalizations were developed with OpenAI Codex and reported under the handle hrishikeshio on Left to Solve. For Conjecture 4.1, @strantalis documented the run and missing-site components, and @rodolfoquint formalized their conditional geometric connection. A separate formalization by @jacklarmer credits hrishikeshio's upper-bound argument. Both @KoaOkano and @jacklarmer also reported overlapping finite checks. The \href{\release/blob/v1.0.0/CREDITS.md}{release credits} link the individual contributions and proof records.
+Hrishikesh Huilgolkar reported both upper bounds and Lean proofs on Left to Solve as @hrishikeshio. OpenAI Codex assisted in deriving the arguments, formalizing the proofs and preparing the paper. For Conjecture 4.1, @strantalis documented the run and missing-site components, and @rodolfoquint formalized their conditional geometric connection. @jacklarmer's separate formalization credits Huilgolkar's upper bound. Both @KoaOkano and @jacklarmer reported overlapping finite checks. The \href{\release/blob/v1.0.1/CREDITS.md}{release credits} link the individual contributions and proof records.
 
 {\small
 \begin{thebibliography}{4}
